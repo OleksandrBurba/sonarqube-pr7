@@ -8,46 +8,32 @@ def calc_bmi(weight, height):
     return round(bmi, 1)
 
 
+CATEGORIES = [
+    (16, "виражений дефіцит маси"),
+    (18.5, "недостатня маса"),
+    (25, "норма"),
+    (30, "надлишкова маса"),
+    (35, "ожиріння 1 ступеня"),
+    (40, "ожиріння 2 ступеня"),
+]
+SENIOR_AGE = 65
+ADULT_AGE = 18
+
+
+def base_category(bmi):
+    for limit, name in CATEGORIES:
+        if bmi < limit:
+            return name
+    return "ожиріння 3 ступеня"
+
+
 def get_category(bmi, age, sex):
-    result = ""
-    if bmi < 16:
-        if age < 18:
-            result = "виражений дефіцит маси (підліток)"
-        else:
-            result = "виражений дефіцит маси"
-    else:
-        if bmi < 18.5:
-            if age < 18:
-                if sex == "m":
-                    result = "недостатня маса (хлопець)"
-                else:
-                    result = "недостатня маса (дівчина)"
-            else:
-                result = "недостатня маса"
-        else:
-            if bmi < 25:
-                if age >= 65:
-                    result = "норма (для літніх можна трохи більше)"
-                else:
-                    result = "норма"
-            else:
-                if bmi < 30:
-                    if age >= 65:
-                        result = "норма для літнього віку"
-                    else:
-                        if sex == "m":
-                            result = "надлишкова маса"
-                        else:
-                            result = "надлишкова маса"
-                else:
-                    if bmi < 35:
-                        result = "ожиріння 1 ступеня"
-                    else:
-                        if bmi < 40:
-                            result = "ожиріння 2 ступеня"
-                        else:
-                            result = "ожиріння 3 ступеня"
-    return result
+    category = base_category(bmi)
+    if age >= SENIOR_AGE and 25 <= bmi < 30:
+        return "норма для літнього віку"
+    if age < ADULT_AGE and bmi < 18.5:
+        return category + (" (хлопець)" if sex == "m" else " (дівчина)")
+    return category
 
 
 def ideal_weight(height, sex):
