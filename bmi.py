@@ -1,5 +1,4 @@
 import sys
-import math
 
 
 def calc_bmi(weight, height):
@@ -36,16 +35,9 @@ def get_category(bmi, age, sex):
     return category
 
 
-def ideal_weight(height, sex):
+def ideal_weight(height):
     h = height / 100
-    if sex == "m":
-        low = 18.5 * h * h
-        high = 24.9 * h * h
-        return round(low, 1), round(high, 1)
-    else:
-        low = 18.5 * h * h
-        high = 24.9 * h * h
-        return round(low, 1), round(high, 1)
+    return round(18.5 * h * h, 1), round(24.9 * h * h, 1)
 
 
 def main():
@@ -56,10 +48,12 @@ def main():
     height = float(sys.argv[2])
     age = int(sys.argv[3])
     sex = sys.argv[4]
-    unused_total = weight + height
+    if weight <= 0 or height <= 0:
+        print("вага і зріст мають бути більше нуля")
+        return
     bmi = calc_bmi(weight, height)
     category = get_category(bmi, age, sex)
-    low, high = ideal_weight(height, sex)
+    low, high = ideal_weight(height)
     print("ІМТ:", bmi)
     print("Категорія:", category)
     print("Нормальна вага для зросту:", low, "-", high, "кг")
